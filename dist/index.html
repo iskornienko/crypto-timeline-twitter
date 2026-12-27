@@ -1,21 +1,24 @@
-<!DOCTYPE html>
-<html lang="en-US">
-    <head>
-        <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0' name='viewport' />
-        <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,700" rel="stylesheet">
-        <script src="http://platform.twitter.com/widgets.js"></script>
-
-        <script src="/socket.io/socket.io.js"></script>
-        <base href="/">
-    </head>
-
-    <body ng-app="angular-d3-webpack-node-boilerplate">
-   <!--     <a href="SampleView">Sample View</a> -->
-
-        <twitter-timeline></twitter-timeline>
-
-        <div ng-view></div>
-
-    <script type="text/javascript" src="bundle.js"></script></body>
-
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Signal & noise</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>IVAN KORNIENKO <span> / </span> CRYPTO-TIMELINE-TWITTER</header>
+  <h1>Signal & noise</h1>
+  <p>July 2017 · Explore archived post volume alongside BTC–USD closes.</p>
+  <section id="tools"></section>
+  <main></main>
+  <output role="status"></output>
+  <details>
+    <summary>Use your own JSON</summary>
+    <textarea aria-label="JSON input" spellcheck="false"></textarea>
+    <div>
+      <button id="apply">Plot series</button>
+      <button id="reset">Reset example</button>
+      <button id="download">↓ Result JSON</button>
+    </div>
+  </details>
+  <script type="module" src="app.js"></script>
 </html>

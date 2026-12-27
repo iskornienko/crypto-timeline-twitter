@@ -1,29 +1,33 @@
-# Tweet volume visualizer for cryptocurrency
+# Signal & noise
 
-*Research/prototype code ... pardon the mess.*
+Compare archived post volume with BTC–USD closing prices on a shared time axis.
 
-### Motivation
-There seems to be a correlation between twitter sentiment about a given crypto coin and the price of that coin. Shilling makes the value of this correlation questionable, but I feel it's still worth while to experiment with the data and see what may emerge.
+![Signal & noise running in Chromium](preview.png)
 
-### Current State
-Interesting algorithmic trading patterns emerged from this exercise. While looking broadly at all tweets proved useless due to shilling, focusing on specific traders and making instant trades based on positive or negative sentiment does seem promising. More research is necessary.  
+Scrub to see the UTC timestamp, close and post count. The 435 intervals contain 2,515 posts. The tallest bar contains 33.
 
-![Crypto Timeline Screenshot](https://github.com/iskornienko/crypto-timeline-twitter/blob/master/sample-image.png?raw=true)
+## Run locally
 
-### Overview
-* Mongo is used for data storage
-* Bittrex API is used to retrieve the crypto currency to watch
-* Twitter API is used to retrieve tweets 
-* Rename credentials.example.js to credentials.js
-  * Update credentials.js with your twitter, mongo, and bittrex credentials
+Use Node 22.12+ and npm. From the repository root run
 
-### Setup
-`npm install`
+```sh
+npm ci
+npm start
+```
 
-To run data collector:
+Open [localhost on port 4173](http://127.0.0.1:4173). The static build also works at the [Pages address](https://iskornienko.github.io/crypto-timeline-twitter/) once the deployment workflow is enabled and has run.
 
-`node ./tweet-sync.js`
+The bundled data pairs July 2017 closes from BTC-USD.txt with unique post IDs from tweets3.txt counted in half-open 3,000-second windows. The example retains aggregates only. Each row contains `time` in Unix milliseconds, `close` and integer `posts`. `analyze` sorts records and totals volume. Prices and counts have independent vertical scales. Gaps in the collection can look like quiet periods. This measures activity only and makes no sentiment or trading inference.
 
-To run web app:
+Start with [the input fixture](examples/input.json). Open **Use your own JSON** to edit it and download the result. Import `analyze` from `src/core.js` for the same calculation outside the browser.
 
-`npm run dev` & open browser to: http://localhost:3000/
+## Verify and publish
+
+```sh
+npx playwright install chromium
+npm test
+```
+
+The suite builds `dist/`, checks core behavior and runs Chromium against the built application. Use `CAPTURE=1 npm test` to refresh the preview. Pull requests run verification. For deployment, choose GitHub Actions as the Pages source and run the experience workflow on the default branch.
+
+[Earlier implementation · original collectors and historical dataset](https://github.com/iskornienko/crypto-timeline-twitter/tree/9c44bd594075d1caa172103bfd60cebf05a27b65) · Original code is covered by [MIT](LICENSE). The archive and screenshot remain subject to their original terms.
