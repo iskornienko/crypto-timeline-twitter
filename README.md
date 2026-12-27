@@ -6,7 +6,7 @@ Compare archived post volume with BTC–USD closing prices on a shared time axis
 
 [![A time cursor moves across the BTC price line and the archived post counts.](preview.gif)](https://iskornienko.github.io/crypto-timeline-twitter/)
 
-**Project history** · Ivan Kornienko built the original 2018 project before using generative AI. The current edition was cleaned up and expanded with AI assistance.
+> **Just for fun** · I created this repo on May 28, 2018, before I used generative AI. I gave it a quick AI-assisted cleanup for fun, without checking whether the idea is still relevant or useful. Treat it as a playground.
 
 Scrub to see the UTC timestamp, close and post count. The 435 intervals contain 2,515 posts. The tallest bar contains 33.
 
