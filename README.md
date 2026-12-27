@@ -2,6 +2,8 @@
 
 Compare archived post volume with BTC–USD closing prices on a shared time axis.
 
+**Project history** · Ivan Kornienko built the original 2018 project before using generative AI. The current edition was cleaned up and expanded with AI assistance.
+
 ![Signal & noise running in Chromium](preview.png)
 
 Scrub to see the UTC timestamp, close and post count. The 435 intervals contain 2,515 posts. The tallest bar contains 33.

@@ -1,7 +1,7 @@
 :root {
-  --paper: #171827;
-  --ink: #f8ecd2;
-  --accent: #f59677;
+  --paper: #101528;
+  --ink: #eef6ff;
+  --accent: #ff9264;
 }
 * {
   box-sizing: border-box;
@@ -128,4 +128,11 @@ article:first-child {
   canvas {
     min-height: 190px;
   }
+}
+h1 {
+  font: normal clamp(44px, 7vw, 86px)/1.1 Georgia;
+  letter-spacing: -0.05em;
+}
+header {
+  border-color: var(--accent);
 }
