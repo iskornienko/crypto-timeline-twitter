@@ -1,6 +1,5 @@
-.idea/
 node_modules/
-package-lock.json
-*.DS_Store
-data/
-credentials.js
+dist/
+.DS_Store
+.env
+.cache/
